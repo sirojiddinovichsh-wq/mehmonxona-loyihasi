@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Hotel — Resepshn App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="app-brand">
+            <div class="app-logo">🏨</div>
+            <div class="app-title">
+                <h1>GRAND HOTEL</h1>
+                <span>Resepshn Boshqaruv Tizimi</span>
+            </div>
+        </div>
+        <div class="status-pill">● 15 Xona Faol</div>
+    </header>
+
+    <main class="container">
+        <!-- ASOSIY DOSKA -->
+        <div id="home-screen">
+            <div class="dashboard-grid">
+                <div class="dash-card c-green" id="card-free">
+                    <div class="dash-top">
+                        <div class="dash-icon">🟢</div>
+                        <span class="dash-arrow">➔</span>
+                    </div>
+                    <div class="dash-info">
+                        <h2>Bo'sh xonalar</h2>
+                        <div class="dash-val" id="home-free">15 / 15</div>
+                        <div class="dash-sub">Joylashtirish uchun tayyor xonalar</div>
+                    </div>
+                </div>
+
+                <div class="dash-card c-red" id="card-busy">
+                    <div class="dash-top">
+                        <div class="dash-icon">🔴</div>
+                        <span class="dash-arrow">➔</span>
+                    </div>
+                    <div class="dash-info">
+                        <h2>Band xonalar</h2>
+                        <div class="dash-val" id="home-busy">0 / 15</div>
+                        <div class="dash-sub">Mehmonlar va qolgan bandlik vaqti</div>
+                    </div>
+                </div>
+
+                <div class="dash-card c-blue" id="card-manage">
+                    <div class="dash-top">
+                        <div class="dash-icon">🔑</div>
+                        <span class="dash-arrow">➔</span>
+                    </div>
+                    <div class="dash-info">
+                        <h2>Bron va Bo'shatish</h2>
+                        <div class="dash-val">Boshqaruv</div>
+                        <div class="dash-sub">Yangi mehmon qo'shish yoki chiqarish</div>
+                    </div>
+                </div>
+
+                <div class="dash-card c-amber" id="card-income">
+                    <div class="dash-top">
+                        <div class="dash-icon">💰</div>
+                        <span class="dash-arrow">➔</span>
+                    </div>
+                    <div class="dash-info">
+                        <h2>Daromad doskasi</h2>
+                        <div class="dash-val" id="home-income">0 so'm</div>
+                        <div class="dash-sub">Yig'ilgan tushum va haftalik foiz (%)</div>
+                    </div>
+                </div>
+
+                <div class="dash-card c-purple full-span" id="card-history">
+                    <div class="dash-top">
+                        <div class="dash-icon">📋</div>
+                        <span class="dash-arrow">➔</span>
+                    </div>
+                    <div class="dash-info">
+                        <h2>Mijozlar ro'yxati tarixi</h2>
+                        <div class="dash-val" id="home-history">0 ta yozuv</div>
+                        <div class="dash-sub">Barcha kelgan va chiqib ketgan mehmonlar arxivi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1-BO'LIM: BO'SH XONALAR -->
+        <div id="sec-free" class="view-screen">
+            <div class="view-topbar">
+                <h2>🟢 Bo'sh xonalar (101–115)</h2>
+                <button class="btn-back" id="back-free">← Bosh menyu</button>
+            </div>
+            <div class="rooms-grid" id="list-free"></div>
+        </div>
+
+        <!-- 2-BO'LIM: BAND XONALAR -->
+        <div id="sec-busy" class="view-screen">
+            <div class="view-topbar">
+                <h2>🔴 Band xonalar va muddati</h2>
+                <button class="btn-back" id="back-busy">← Bosh menyu</button>
+            </div>
+            <div class="rooms-grid" id="list-busy"></div>
+        </div>
+
+        <!-- 3-BO'LIM: BRON VA BO'SHATISH -->
+        <div id="sec-manage" class="view-screen">
+            <div class="view-topbar">
+                <h2>🔑 Xona boshqaruvi</h2>
+                <button class="btn-back" id="back-manage">← Bosh menyu</button>
+            </div>
+            <div id="toast-box" class="toast"></div>
+            <div class="manage-grid">
+                <div class="panel-box">
+                    <h3>➕ Yangi bron qilish</h3>
+                    <div class="field">
+                        <label for="sel-free-room">Bo'sh xonani tanlang:</label>
+                        <select id="sel-free-room"></select>
+                    </div>
+                    <div class="field">
+                        <label for="inp-guest">Mehmon ismi va familiyasi:</label>
+                        <input type="text" id="inp-guest" placeholder="Masalan: Ali Valiyev">
+                    </div>
+                    <div class="field">
+                        <label for="inp-days">Necha kecha (muddat):</label>
+                        <input type="number" id="inp-days" value="1" min="1" max="30">
+                    </div>
+                    <button class="btn-action btn-blue" id="btn-book">Xonani band qilish</button>
+                </div>
+
+                <div class="panel-box">
+                    <h3>🔓 Xonani bo'shatish</h3>
+                    <div class="field">
+                        <label for="sel-busy-room">Band xonani tanlang:</label>
+                        <select id="sel-busy-room"></select>
+                    </div>
+                    <p class="info-note">
+                        Mehmon chiqib ketganda xonani bo'sh holatga qaytaring. Yig'ilgan daromad va mijoz tarixi saqlanib qoladi.
+                    </p>
+                    <button class="btn-action btn-red" id="btn-release">Xonani bo'shatish</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4-BO'LIM: DAROMAD DOSKASI -->
+        <div id="sec-income" class="view-screen">
+            <div class="view-topbar">
+                <h2>💰 Daromad va haftalik taqqoslash</h2>
+                <button class="btn-back" id="back-income">← Bosh menyu</button>
+            </div>
+            <div class="finance-cards">
+                <div class="f-box">
+                    <div class="f-label">Yig'ilgan joriy daromad</div>
+                    <div class="f-number" id="fin-total">0 so'm</div>
+                    <div class="f-sub">Har bir yangi brondan qo'shilib boradi</div>
+                </div>
+                <div class="f-box">
+                    <div class="f-label">O'tgan haftagi daromad (Baza)</div>
+                    <div class="f-number">2,500,000 so'm</div>
+                    <div class="f-sub">Taqqoslash uchun o'tgan hafta natijasi</div>
+                </div>
+                <div class="f-box">
+                    <div class="f-label">O'tgan haftaga nisbatan o'zgarish</div>
+                    <div class="f-number" id="fin-pct">-100%</div>
+                    <div id="fin-status"></div>
+                </div>
+            </div>
+
+            <div class="f-box progress-container">
+                <div class="progress-head">
+                    <span>O'tgan haftagi natijaga yetish ko'rsatkichi</span>
+                    <strong id="bar-label">0%</strong>
+                </div>
+                <div class="progress-wrap">
+                    <div class="progress-bar" id="fin-bar"></div>
+                </div>
+            </div>
+
+            <button class="btn-back" id="btn-reset">🔄 Yangi hafta uchun tushumni nollash</button>
+        </div>
+
+        <!-- 5-BO'LIM: MIJOZLAR TARIXI -->
+        <div id="sec-history" class="view-screen">
+            <div class="view-topbar">
+                <h2>📋 Mijozlar ro'yxati tarixi</h2>
+                <button class="btn-back" id="back-history">← Bosh menyu</button>
+            </div>
+            <div class="panel-box table-wrap">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Xona</th>
+                            <th>Mehmon ismi</th>
+                            <th>Muddat</th>
+                            <th>To'lov summasi</th>
+                            <th>Kelgan vaqti</th>
+                            <th>Holati</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
